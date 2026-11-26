@@ -1,56 +1,58 @@
-# Welcome to your Expo app 👋
+# VoxJournal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Private voice journal for iOS and Android. Record an entry, and it is transcribed **on your phone** with [Whisper](https://github.com/ggerganov/whisper.cpp). No account, no cloud, no API keys.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Record voice entries
+- On-device transcription (whisper.cpp via `whisper.rn`)
+- Folders to organize entries
+- Search across transcripts
+- Local SQLite storage
 
-   ```bash
-   npm install
-   ```
+## Tech
 
-2. Start the app
+Expo (React Native), Expo Router, expo-sqlite, expo-audio, whisper.rn, TypeScript.
 
-   ```bash
-   npx expo start
-   ```
+## Getting started
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requires Node 20+, and Xcode (iOS) or Android Studio (Android). Native modules mean Expo Go does not work; use a dev build.
 
 ```bash
-npm run reset-project
+git clone https://github.com/MohakGupta2004/VoxJournal.git
+cd VoxJournal
+npm install
+npm run ios      # or: npm run android
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+On first launch the app downloads the Whisper model (`ggml-base.bin`, ~140 MB) from Hugging Face. After that everything works offline. To trade speed for accuracy, change `MODEL_NAME` in `src/transcribe.ts`.
 
-### Other setup steps
+## Scripts
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start Metro |
+| `npm run ios` / `android` | Build and run dev build |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | Expo lint |
 
-## Learn more
+## Project layout
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/app/        screens (Expo Router)
+src/db.ts       SQLite access
+src/transcribe.ts  Whisper model + job queue
+src/wavRecorder.ts audio recording
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Privacy
 
-## Join the community
+Audio and transcripts stay on the device. The only network call is the one-time model download.
 
-Join our community of developers creating universal apps.
+## Contributing
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
